@@ -4,7 +4,7 @@
 // inferred, or UNVERIFIED (illustrative shape, not checked against product documentation). Nothing here is a vendor claim.
 
 export const TITLE = 'Observability Lab';
-export const INTRO = 'Ping products log in different ways. This lab follows a log line from the product to a searchable, alertable store, and shows what goes wrong when one small rule is missing.';
+export const INTRO = 'Ping products log in different ways. This lab follows a log line from the product to a searchable, alertable store, and shows what goes wrong when one small rule is missing. The seeded sign-ins come from the {{castBrand}} agent {{castClientId}}.';
 export const BANNER = 'SIMULATED: seeded, synthetic log events for fifteen sources, a mock log store and mock alert rules. Nothing here reads a real product log or calls a real tenant. In Real mode only, it reads one loopback Loki that you configured.';
 export const REAL_BANNER = 'REAL (read-only): log lines are read from the loopback Loki you configured (and, for service="privilege-siem", the Privilege SIEM Elasticsearch); products, alert thresholds and the label lab still follow this lab\'s rules. Nothing is written to either.';
 
@@ -170,7 +170,7 @@ export const ALERT_RULES = [
 
 export const SCENARIOS = [
   { id: 'follow-a-signin', title: 'Follow one sign-in across three products', query: '{service=~"pingone-webhook|pingfederate|ping-gateway"} |= "{{castClientId}}"', action: null, expect: { minProducts: 3 },
-    lesson: 'One shared id is the whole join. Search the client id and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks.' },
+    lesson: 'One shared id is the whole join. Search the client id ({{castClientId}}, the {{castBrand}} agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks.' },
   { id: 'login-burst', title: 'A burst of failed sign-ins', query: '{service="pingfederate"} |= "FAILURE"', action: { kind: 'incident', name: 'login-burst' }, expect: { alertFiring: 'FailedLoginBurst' },
     lesson: 'Two stray failures an hour are noise. Eight in two minutes from one user is the rule firing. The rule counts lines, so the count is only as good as the filter.' },
   { id: 'the-401-is-normal', title: 'The 401s that are not an outage', query: '{service="ping-gateway"} |= "status=401"', action: null, expect: { alertQuiet: 'GatewayMostlyRejecting' },

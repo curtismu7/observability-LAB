@@ -47,9 +47,9 @@ test('customer.config can only set the four cast values, as short plain text wit
   fs.writeFileSync(file, JSON.stringify({ cast: { brand: 'Acme https://evil.example/x', agentId: 'Bad Id!', clientId: 'ok-client', host: 'a@b.c', other: 'x' } }));
   try {
     const cast = loadCast(file);
-    assert.equal(cast.castBrand, VERTICALS.retail.castBrand, 'a brand with a URL is ignored');
-    assert.equal(cast.castAgentId, VERTICALS.retail.castAgentId);
+    assert.equal(cast.castBrand, VERTICALS.airlines.castBrand, 'a brand with a URL is ignored');
+    assert.equal(cast.castAgentId, VERTICALS.airlines.castAgentId);
     assert.equal(cast.castClientId, 'ok-client');
-    assert.equal(cast.castHost, VERTICALS.retail.castHost);
+    assert.equal(cast.castHost, VERTICALS.airlines.castHost);
   } finally { fs.rmSync(file, { force: true }); }
 });
