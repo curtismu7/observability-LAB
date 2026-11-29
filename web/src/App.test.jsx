@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import App, { MODE_LINES } from "./App";
+import App from "./App";
 import { labelOffsets } from "./components/PatternDiagram";
 
 const STORY = {
@@ -65,6 +65,7 @@ function mockFetch() {
   });
 }
 beforeEach(() => { override = {}; mockFetch(); window.location.hash = ""; });
+const seenModal = () => { sessionStorage.setItem("obs-mode-seen-mock", "1"); sessionStorage.setItem("obs-mode-seen-real", "1"); }; // v2 stops every key reaching the page while the modal is open
 const ready = async () => { render(<App />); await screen.findByText("Follow one sign-in"); await screen.findByTestId("log-table"); };
 
 describe("Shelf button", () => {
@@ -279,6 +280,7 @@ describe("log lines open on click", () => {
   });
 
   it("the keyboard opens it too (Enter), and several can be open at once", async () => {
+    seenModal();
     const user = userEvent.setup();
     await ready();
     const rows = screen.getAllByTestId("log-row");
@@ -320,6 +322,7 @@ describe("shell and rule 19 toggle", () => {
     expect(screen.getByTestId("mode-modal")).toHaveTextContent(/REAL/);
     expect(screen.getByTestId("mode-modal")).toHaveTextContent(/loopback Loki you configured/);
     expect(screen.getByTestId("mode-modal")).toHaveTextContent(/nothing is written to either/);
+    expect(screen.getByTestId("mode-modal")).toHaveTextContent(/the incident buttons and the label switch are Mock only/);
     await waitFor(() => expect(calls.filter((c) => c.url.startsWith("/api/logs")).length).toBeGreaterThan(before));
     await waitFor(() => expect(screen.getByTestId("count")).toHaveTextContent("REAL Loki"));
     await userEvent.selectOptions(screen.getByTestId("mode-select"), "mock");
@@ -340,12 +343,13 @@ describe("shell and rule 19 toggle", () => {
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
-  it("a Real lab reads MOCK until /api/info answers, then REAL", async () => {
+  it("a Real lab shows no modal until /api/info answers, then REAL", async () => {
     let release;
     const held = new Promise((r) => { release = r; });
     override["/api/info"] = async () => { await held; return { ok: true, status: 200, json: async () => ({ mode: "real", source: "real", realAvailable: true, realHint: null }) }; };
     render(<App />);
-    expect((await screen.findByTestId("mode-modal")).dataset.mode).toBe("mock");
+    await screen.findByText("Follow one sign-in");
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
     release();
     await waitFor(() => expect(screen.getByTestId("mode-modal").dataset.mode).toBe("real"));
   });
@@ -477,6 +481,7 @@ describe("products and pipeline", () => {
 
 describe("talk track, presenter mode, mode badge", () => {
   it("presenter mode keeps the header badge and shows the say-text; Esc leaves", async () => {
+    seenModal();
     await ready();
     await userEvent.click(screen.getByRole("link", { name: "Talk track" }));
     expect(screen.getByTestId("talk-track-list")).toHaveTextContent("Everything is simulated.");
@@ -512,12 +517,12 @@ describe("talk track, presenter mode, mode badge", () => {
       expect(screen.getByTestId("mode-badge")).toHaveTextContent("Mock");
     }
   });
-  it("when both calls fail, the modal still says MOCK with the simulated line", async () => {
+  it("when both calls fail, no modal is shown (no mode is claimed)", async () => {
     const dead = async () => ({ ok: false, status: 500, json: async () => ({}) });
     override["/api/info"] = dead; override["/api/scenarios"] = dead;
     render(<App />);
-    await waitFor(() => expect(screen.getByTestId("mode-modal")).toHaveTextContent(MODE_LINES.mock));
-    expect(screen.getByTestId("mode-modal").dataset.mode).toBe("mock");
+    await waitFor(() => expect(screen.getByTestId("mode-badge")).toBeInTheDocument());
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 });
 

@@ -21,10 +21,10 @@ export const TABS = [
   { id: "alerts", label: "Alerts" },
   { id: "talk", label: "Talk track" },
 ];
-// The Real-or-mock modal's lines (the old banner's facts). Until /api/info answers, or if it fails, the mode reads MOCK, the safe thing.
+// The Real-or-mock modal's lines. Until /api/info answers, or if it fails, the modal shows nothing (mode null): no mode is claimed that the server has not said.
 export const MODE_LINES = {
   mock: "Everything is simulated: seeded, synthetic log events, a mock log store and mock alert rules. Nothing here reads a real product log or calls a real tenant.",
-  real: 'Read-only: log lines come from the loopback Loki you configured (and, for service="privilege-siem", the Privilege SIEM Elasticsearch). Products, alert thresholds and the label lab still follow this lab\'s rules, and nothing is written to either.',
+  real: 'Read-only: log lines come from the loopback Loki you configured (and, for service="privilege-siem", the Privilege SIEM Elasticsearch), and nothing is written to either. Products, alert thresholds and the label lab still follow this lab\'s rules, and the incident buttons and the label switch are Mock only.',
 };
 const THEMES = ["auto", "light", "dark"];
 
@@ -152,7 +152,7 @@ export default function App() {
           )}
         </div>
       </main>
-      <ModeModal mode={real ? "real" : "mock"} lines={MODE_LINES} storageKey="obs-mode" />
+      <ModeModal mode={info ? (real ? "real" : "mock") : null} lines={MODE_LINES} storageKey="obs-mode" />
     </div>
   );
 }
