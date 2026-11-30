@@ -5,7 +5,7 @@ import App from "./App";
 import { labelOffsets } from "./components/PatternDiagram";
 
 const STORY = {
-  title: "t", intro: "intro text", banner: "SIMULATED: mock logs", realBanner: "REAL (read-only): your Loki", relabelRule: 'regex = "/(?:obs-demo-)?(.*)"', verticals: ["retail", "health"],
+  title: "t", intro: "intro text", banner: "SIMULATED: mock logs", realBanner: "REAL (read-only): your Loki", relabelRule: 'regex = "/(?:obs-demo-)?(.*)"', verticals: ["airlines", "retail", "health"],
   products: [{ id: "pingfederate", name: "PingFederate", service: "pingfederate", container: "/obs-demo-pingfederate", how: "A container.", sources: [{ id: "audit.log", title: "Audit log", where: "w", status: "UNVERIFIED", sample: "AUTHN_ATTEMPT FAILURE", note: "n" }] }],
   scenarios: [
     { id: "follow-a-signin", title: "Follow one sign-in", query: '{service="pingfederate"} |= "x"', action: null, lesson: "One id is the join." },
@@ -466,12 +466,17 @@ describe("products and pipeline", () => {
     expect(screen.getByTestId("product-pingfederate")).toHaveTextContent("UNVERIFIED");
     expect(screen.getByTestId("facts")).toHaveTextContent("measured");
   });
+  it("starts on the airlines vertical: the first story request and the selector both say airlines", async () => {
+    await ready();
+    expect(calls.find((c) => c.url.startsWith("/api/scenarios")).url).toBe("/api/scenarios?vertical=airlines");
+    expect(screen.getByTestId("vertical-select")).toHaveValue("airlines");
+  });
   it("draws the boxes from /api/diagram and Simulate highlights a step; Reset clears it", async () => {
     await ready();
     await userEvent.click(screen.getByRole("link", { name: "Pipeline" }));
     expect(await screen.findByText("Collector: discover + relabel to service")).toBeInTheDocument();
     expect(screen.getByText("Measured live 2026-11-08")).toHaveClass("pat-node__sub");
-    expect(calls.some((c) => c.url.startsWith("/api/diagram?vertical=retail&name=log-pipeline"))).toBe(true);
+    expect(calls.some((c) => c.url.startsWith("/api/diagram?vertical=airlines&name=log-pipeline"))).toBe(true);
     await userEvent.click(screen.getByRole("button", { name: /simulate/i }));
     expect(await screen.findByTestId("pattern-now")).toHaveTextContent("Step 1: stdout");
     await userEvent.click(screen.getByTestId("reset"));
