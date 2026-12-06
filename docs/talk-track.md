@@ -32,7 +32,7 @@ The line shapes are illustrative and labelled UNVERIFIED. This lab does not clai
 
 ## The scenarios
 
-1. **Follow one sign-in across three products.** One shared id is the whole join. Search the client id (passenger-chat-agent, the AirGuard Airlines agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks.
+1. **Follow one sign-in across three products.** One shared id is the whole join. Search the client id (passenger-chat-agent, the PingAir Airlines agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks.
 2. **A burst of failed sign-ins.** Two stray failures an hour are noise. Eight in two minutes from one user is the rule firing. The rule counts lines, so the count is only as good as the filter.
 3. **The 401s that are not an outage.** Measured in a production Ping monitoring stack: a spec-following MCP client starts every session with a 401 to discover the authorization server, so rejections run near 1:1 with successes while everything works. A rule on "any 401" would fire forever and be muted within a day.
 4. **The gateway really is failing.** Now 5xx responses are most of the traffic and there is enough traffic to trust the ratio. The traffic floor is what stops one failed probe on an idle route from paging someone.
