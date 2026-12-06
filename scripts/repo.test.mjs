@@ -30,11 +30,14 @@ test('customer.config.json is git-ignored, and its example only sets the four ca
 
 test('no shipped text names a real customer, company or tenant', () => {
   const skip = new Set(['node_modules', 'dist', '.git', 'package-lock.json']);
+  // The vendored shared brand file lists the retired airline names on purpose: skip it by exact path, not by folder name.
+  const vendored = new Set([path.join(root, 'server/src/brand')]);
   const hits = [];
   const walk = (dir) => {
     for (const name of fs.readdirSync(dir)) {
       if (skip.has(name)) continue;
       const p = path.join(dir, name);
+      if (vendored.has(p)) continue;
       if (fs.statSync(p).isDirectory()) walk(p);
       else if (!['repo.test.mjs', 'story.test.js', 'content-pack.test.mjs', 'airlines.test.js'].some((n) => p.endsWith(n))) {
         const t = fs.readFileSync(p, 'utf8').toLowerCase();

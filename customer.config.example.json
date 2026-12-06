@@ -1,9 +1,9 @@
 {
-  "_readme": "Copy to customer.config.json (git-ignored) to brand the lab. Only these four cast values are read; everything else is ignored. agentId, clientId and host are lowercase letters, digits and dashes; host becomes mcp.<host>.example. Overrides the chosen vertical's values. The default vertical is airlines (AirGuard Airlines, a fictional airline); finance, health and retail are still selectable.",
+  "_readme": "Copy to customer.config.json (git-ignored) to brand the lab. Only these four cast values are read; everything else is ignored. agentId, clientId and host are lowercase letters, digits and dashes; host becomes mcp.<host>.example. Overrides the chosen vertical's values. The default vertical is airlines (PingAir Airlines, a fictional airline); finance, health and retail are still selectable.",
   "cast": {
-    "brand": "AirGuard Airlines",
+    "brand": "PingAir Airlines",
     "agentId": "passenger-chat-agent",
     "clientId": "passenger-chat-agent",
-    "host": "airguard"
+    "host": "pingair"
   }
 }

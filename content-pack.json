@@ -70,7 +70,7 @@
     {
       "id": "try-follow-a-signin",
       "label": "Scenario 1: Follow one sign-in across three products",
-      "description": "One shared id is the whole join. Search the client id (passenger-chat-agent, the AirGuard Airlines agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks.",
+      "description": "One shared id is the whole join. Search the client id (passenger-chat-agent, the PingAir Airlines agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks.",
       "group": "try-it",
       "action": {
         "type": "route",
@@ -192,7 +192,7 @@
     {
       "id": "S01",
       "title": "Follow one sign-in across three products",
-      "say": "One shared id is the whole join. Search the client id (passenger-chat-agent, the AirGuard Airlines agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks."
+      "say": "One shared id is the whole join. Search the client id (passenger-chat-agent, the PingAir Airlines agent) and a single sign-in appears in PingOne, PingFederate and the gateway, in time order. Without a shared id you can only line up clocks."
     },
     {
       "id": "S02",
